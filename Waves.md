@@ -1,0 +1,1 @@
+Details on how to define waves and add new ones
