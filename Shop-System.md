@@ -1,0 +1,1 @@
+Details of how to add something to the shop system
