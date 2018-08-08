@@ -1,6 +1,6 @@
 [![Gooey Defence](https://i.imgur.com/8DwkUGT.png)](https://github.com/Terasology/GooeyDefence)
 # Developer Wiki
-Welcome to the Gooey Defence Developer Wiki.
+Welcome to the Gooey Defence Developer Wiki.  
 This will attempt to outline the existing systems and how you can extend them to add or use functionality from this module. There are a few main areas of extendable content:
 * [[The Tower System|Tower System]], specifically [[Effectors]] and [[Targeters]]
 * [[Enemies]] and the [[Wave System]]
