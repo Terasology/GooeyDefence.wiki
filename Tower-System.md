@@ -4,7 +4,7 @@
 Gooey Defence, is a tower defence gameplay template. This means that one of the most important features of the module is the towers that give the genre it's name. In Gooey Defence, these are freeform multiblock structures, with a minimum of three parts. Together these parts allow players to build a wide variety of towers.
 
 The first part of a tower is the [[core|Cores]]. These add power to the other two block types.  
-Next are [[targeters||Targeters]], which select and attack the enemies. They don't actually apply any damage of effects however.
+Next are [[targeters|Targeters]], which select and attack the enemies. They don't actually apply any damage of effects however.
 The last are [[effectors|Effectors]] which complement the targeters by applying effects and damage to the targeted enemies. 
 
 All three types are needed for a tower to work. Lack a core, and the other two won't work. Lack a targeter and the effector won't have any enemies to affect. Don't have a targeter, and the attacks won't do anything.
