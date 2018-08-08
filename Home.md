@@ -1,3 +1,4 @@
+![](https://i.imgur.com/8DwkUGT.png)
 # Developer Wiki
 Welcome to the Gooey Defence Developer Wiki.
 This will attempt to outline the existing systems and how you can extend them to add or use functionality from this module. There are a few main areas of extendable content:
