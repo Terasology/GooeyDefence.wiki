@@ -8,7 +8,7 @@ See [[Tower Block Base]] for details on how to make the tower block and correspo
 ## Core Component
 To add a new Core, you firstly need to add a new Core Component. This is a Component that extends the `TowerCore` class. As this class already implements the `Component` interface, yours does not need to, (but will still function if it is included).
 
-The `TowerCore` class only has one field, `power`. This is the amount of power your core will produce. It can be altered by other systems, such as the [[Upgrade System]] to change the amount of power provided based on outside factors.
+The `TowerCore` class only has one field, `power`. This is the amount of power your core will produce. It can be altered by other systems, such as the [[Upgrade System|Upgrading]] to change the amount of power provided based on outside factors.
 
 This means that a new core component called `NewCore` would look like this:
 ```java
