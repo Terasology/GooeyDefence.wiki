@@ -13,3 +13,5 @@ For a block to be considered part of a tower, all it needs to be doing is touch 
 
 ## Extending the system
 The main way to extend the tower system is to add additional [[effector|Effectors]], [[core|Cores]] or [[targeter|Targeters]] blocks. At present a block cannot implement more than one of these types, with the behaviour being undefined if you try. You could add additional block types, however they would end up being considered as 'plain' blocks and not treated specially. There is currently no plans to add support for custom block types, however I welcome PR's adding this.
+
+Additionally all tower blocks share the same base, which is detailed on the [[Tower Block Base]] page
