@@ -5,7 +5,7 @@ Cores comprise of two main parts, the block and the component. The component sec
 
 See [[Tower Block Base]] for details on how to make the tower block and corresponding entity. This guide will assume you have completed those steps first.
 
-## Core Components & Entities
+## Core Component
 
 
 ## Current Implementations
