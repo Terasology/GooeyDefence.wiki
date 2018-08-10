@@ -1,7 +1,7 @@
 [[<- back|Tower System]] | [[home|Home]]  
 [![Header](../wiki/images/Header.png)](../)  
 # Tower Blocks
-All of the 4 tower block types, [[Core]], [[Effector]], [[Targeter]] or Plain, have the exact same base structure to creating a new block. The two parts to a new tower block are the block and the prefab.  
+All of the 4 tower block types, [[Core|Cores]], [[Effector|Effectors]], [[Targeter|Targeters]] or Plain, have the exact same base structure to creating a new block. The two parts to a new tower block are the block and the prefab.  
 It is worth noting that you can add to the base outlined on this page without effecting the functionality of the block. For instance, although the guide doesn't mention it you can use block families, and any other feature of the `.block` format. Likewise your prefab can contain components beyond what is listed here, allowing you to augment the blocks with features from other modules or the engine.
 
 ## The Prefab
