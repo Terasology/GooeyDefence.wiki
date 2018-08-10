@@ -1,11 +1,12 @@
 [[<- back|Tower System]] | [[home|Home]]  
 [![Header](../wiki/images/Header.png)](../)  
 # Cores
-Cores comprise of two main parts, the block and the component. The component section is the only section that provides functionality and it simply needs to be on a valid tower block to function. 
+Cores comprise of two main parts, the block and the component. The component section is the only section that provides functionality and it simply needs to be on a [[Valid tower block|Tower Block Base]] to function. 
 
-## Core Blocks
+See [[Tower Block Base]] for details on how to make the tower block and corresponding entity. This guide will assume you have completed those steps first.
 
-## Core Components
+## Core Components & Entities
+
 
 ## Current Implementations
 Name | Description | File | Tile
