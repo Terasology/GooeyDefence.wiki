@@ -7,7 +7,9 @@ The first part of a tower is the [[core|Cores]]. These add power to the other tw
 Next are [[targeters|Targeters]], which select and attack the enemies. They don't actually apply any damage of effects however.
 The last are [[effectors|Effectors]] which complement the targeters by applying effects and damage to the targeted enemies. 
 
-All three types are needed for a tower to work. Lack a core, and the other two won't work. Lack a targeter and the effector won't have any enemies to affect. Don't have a targeter, and the attacks won't do anything.
+All three types are needed for a tower to work. Lack a core, and the other two won't work. Lack a targeter and the effector won't have any enemies to affect. Don't have a targeter, and the attacks won't do anything.  
+Additionally you can, _and indeed are encouraged_, to have multiple variants of both Targeters and Effectors on a single tower. For instance, adding an Ice Effector, Damage Effector along with a Chain Targeter and Aoe Targeter will result in each attack dealing damage and applying a slowing effect. Additionally all enemies in range will be attacked, with some being attacked again by the Chain Targeter.  
+In this way complex towers can be built with multiple different focuses
 
 For a block to be considered part of a tower, all it needs to be doing is touch other tower blocks. In order to allow players to spread out towers there is a plain block which provides no effect, but counts as part of the tower. 
 
