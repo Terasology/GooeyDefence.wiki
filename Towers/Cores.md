@@ -1,4 +1,5 @@
 [[<- back|Tower System]] | [[home|Home]]  
-[![Gooey Defence](https://i.imgur.com/8DwkUGT.png)](https://github.com/Terasology/GooeyDefence)  
+[![Header](../wiki/images/Header.png)](../)  
+# 
 # Cores
 
