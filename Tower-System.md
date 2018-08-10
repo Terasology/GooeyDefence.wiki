@@ -1,4 +1,4 @@
-[[<- home|Home]]  
+[[<- back|Home]] | [[home|Home]]  
 [![Gooey Defence](https://i.imgur.com/8DwkUGT.png)](https://github.com/Terasology/GooeyDefence)  
 # Tower System
 Gooey Defence, is a tower defence gameplay template. This means that one of the most important features of the module is the towers that give the genre it's name. In Gooey Defence, these are freeform multiblock structures, with a minimum of three parts. Together these parts allow players to build a wide variety of towers.
