@@ -10,5 +10,5 @@ Cores comprise of two main parts, the block and the component. The component sec
 ## Current Implementations
 Name | Description | File | Tile
  --  |      --     |  --  |  -- 
-Core | The most basic implementation, adding no additional features. | [`blocks/towerBlocks/Core.block`](Core.block) | 
+Core | The most basic implementation, adding no additional features. | [`blocks/towerBlocks/Core.block`](../tree/master/assets/blocks/towerBlocks/Core.block) | 
 Currently, there is only one implementation of a `TowerCore`, . This is a plain implementation that doesn't do anything than the bare minimum.
