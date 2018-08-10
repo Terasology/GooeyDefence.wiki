@@ -1,5 +1,6 @@
 * **[[Home]]**
   * [Towers](../wiki/Tower-System)
+    * _[[Tower Block Base]]_
     * _[[Cores]]_
     * _[[Targeters]]_
     * _[[Effectors]]_
