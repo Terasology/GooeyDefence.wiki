@@ -10,4 +10,4 @@ Cores comprise of two main parts, the block and the component. The component sec
 ## Current Implementations
 Name | Description | File | Tile
  --  |      --     |  --  |  -- 
-Core | The most basic implementation, adding no additional features. | [`blocks/towerBlocks/Core.block`](../tree/master/assets/blocks/towerBlocks/Core.block) | ![blockTiles/towerBlocks/Core.block](../tree/master/assets/blockTiles/towerBlocks/Core.png)
+Core | The most basic implementation, adding no additional features. | [`blocks/towerBlocks/Core.block`](../tree/master/assets/blocks/towerBlocks/Core.block) | ![blockTiles/towerBlocks/Core.block](https://raw.githubusercontent.com/Terasology/GooeyDefence/master/assets/blockTiles/towerBlocks/Core.png)
