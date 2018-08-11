@@ -13,6 +13,8 @@ In this way complex towers can be built with multiple different focuses
 
 For a block to be considered part of a tower, all it needs to be doing is touch other tower blocks. In order to allow players to spread out towers there is a plain block which provides no effect, but counts as part of the tower. 
 
+More detailed information on how towers work in game is found in the player guide, which is located in the [readme](../)
+
 ## Extending the system
 The main way to extend the tower system is to add additional [[effector|Effectors]], [[core|Cores]] or [[targeter|Targeters]] blocks. At present a block cannot implement more than one of these types, with the behaviour being undefined if you try. You could add additional block types, however they would end up being considered as 'plain' blocks and not treated specially. There is currently no plans to add support for custom block types, however I welcome PR's adding this.
 
