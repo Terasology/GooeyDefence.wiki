@@ -13,3 +13,6 @@ If you are a player, then the readme will have the information you are after. Th
 [[images/zoomgifv.gifv|gifv]]  
 [[images/zoommp4.mp4|mp4]]  
 [[images/zoomwebm.webm|webm]]  
+
+![gifv](https://i.imgur.com/pvmRFWJ.gifv)  
+![webm](https://giant.gfycat.com/JubilantInsecureJabiru.webm)  
