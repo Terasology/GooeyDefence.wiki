@@ -1,15 +1,15 @@
  [[<- back|Home]] | [[home|Home]]  
 [![Header](../wiki/images/Header.png)](../)  
 
-* Project Objectives
-* Project Experience
-* Main Work Areas
-  * Pathfinding
-  * Tower Building
-  * Tower Manager
-  * Upgrading
-  * UI component parsers
-* [Summary of all work links](#Links-to-work)
+* [Project Objectives](#project-objectives)
+* [Project Experience](#project-experience)
+* [Main Work Areas](#overview-of-work-areas)
+  * [Pathfinding](#movement--pathfinding)
+  * [Tower Building](#tower-building-system)
+  * [Tower Manager](#tower-management)
+  * [Upgrading](#upgrading-system)
+  * [UI component parsers](#ui-component-pasers)
+* [Summary of all work links](#links-to-work)
 
 # Project objectives
 The primary purpose of this project was to add an additional game modes to Terasology. In particular, a [Tower Defence](https://en.wikipedia.org/wiki/Tower_defense) game. However, the project also has a secondary motivation to showcase how the sandbox nature and extensiblity of Terasology. As such it aimed to implement a Tower Defence in a uniquely Terasology method.
