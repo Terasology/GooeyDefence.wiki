@@ -9,11 +9,3 @@ This will attempt to outline the existing systems and how you can extend them to
 and a few [[misc items|Misc]] such as the config details.
 
 If you are a player, then the readme will have the information you are after. There are also plans to add an in game guide/help system as well.
-
-[[images/zoomgifv.gifv|gifv]]  
-[[images/zoommp4.mp4|mp4]]  
-[[images/zoomwebm.webm|webm]]  
-
-![gifv](https://i.imgur.com/pvmRFWJ.gifv)  
-![webm](https://giant.gfycat.com/JubilantInsecureJabiru.webm)  
-![gif](https://i.imgur.com/pvmRFWJ.gif)
