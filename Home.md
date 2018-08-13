@@ -16,3 +16,4 @@ If you are a player, then the readme will have the information you are after. Th
 
 ![gifv](https://i.imgur.com/pvmRFWJ.gifv)  
 ![webm](https://giant.gfycat.com/JubilantInsecureJabiru.webm)  
+![gif](https://i.imgur.com/pvmRFWJ.gif)
