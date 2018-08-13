@@ -45,7 +45,7 @@ Rather than use the inbuilt physics system to move the enemies using either forc
 
 The actual action of moving the enemies is packaged into a separate system and is used by the visual effects system to move the bullets from tower attacks
 
-Code is located in the [`movement` package](../tree/master/src/main/java/org/terasology/gooeyDefence/movement) & [`EnemyManager` class](../tree/master/src/main/java/org/terasology/gooeyDefence/EnemyManager.java) and partially in [the re-pathing PR](../pull/4) and (climbing PR](../pull/5)
+Code is located in the [`movement` package](../tree/master/src/main/java/org/terasology/gooeyDefence/movement) & [`EnemyManager` class](../tree/master/src/main/java/org/terasology/gooeyDefence/EnemyManager.java) and partially in [the re-pathing PR](../pull/4) and [climbing PR](../pull/5)
 
 ## Tower Building system
 [back](#contents)  
@@ -69,6 +69,40 @@ Code can be found in the [`towers` package](../tree/master/src/main/java/org/ter
 [back](#contents)  
 Each block in the tower can be upgraded using a specific UI screen, _(Details of how the upgrades are displayed to the player are in the next sections)_, and upgrades can be specified in a plaintext asset format. This allows for easy use of this system as it is also the main extension point.  
 This format contains a link to which part of the entity should be upgraded as well as a key-value list of which fields should be changed by what amount. The system then uses reflection to alter the fields by the given values. Currently the system is limited to numbers, as it doesn't make sense to increase or decrease a String or Enum value.  
+For example, this is a section of the upgrade data for the [Poison Effector](../tree/master/src/main/java/org/terasology/gooeyDefence/towers/effectors/PoisonEffectorComponent.java) [(src)](../tree/master/assets/prefabs/blocks/effectors/PoisonEffector.prefab):
+```javascript
+    "upgrades": [
+      {
+        "upgradeName": "Damage",
+        "stages": [
+          {
+            "cost": 5,
+            "values": {
+              "damage": 2
+            }
+          },
+          ...
+      }, {
+        "upgradeName": "Poison Damage",
+        "stages": [
+          {
+            "cost": 5,
+            "values": {
+              "poisonDamage": 1
+            }
+          },
+          ...
+      }, {
+        "upgradeName": "Poison Duration",
+        "stages": [
+          {
+            "cost": 5,
+            "values": {
+              "poisonDuration": 500
+            }
+          },
+          ...
+```
 
 The code for this is contained within the [`upgrading` package](https://github.com/Terasology/GooeyDefence/tree/master/src/main/java/org/terasology/gooeyDefence/upgrading) and the [Upgrading PR](../pull/19)
 
@@ -77,6 +111,30 @@ The code for this is contained within the [`upgrading` package](https://github.c
 In order to display both the stats from the tower blocks, as well as the changes from a given upgrade the values from the upgrades need to be changed into human-readable formats. An example of this is changing multipliers from `1.5` to `150%`, attack speeds from `200` to `4 attacks/s` or time from `1500` to `1.5s`.  
 In order to achieve this I create a new class called a `UIParser` which contains two default methods. The first returns the class this parser applies to and the second a mapping of all the fields to display and the names to use when displaying them. Then, for each field returned in the map, a method should exist on the parser which has a return type of `String` and two parameters. The first a `boolean` and the second the type of the field in question. This is then used to convert from the raw value into the human-readable string.  
 These `UIParsers` are registered automatically using reflection an likewise the fields are automatically called based on a specific name format and the parameters.
+
+For example, this is what the parser for the [Poison Effector](../tree/master/src/main/java/org/terasology/gooeyDefence/towers/effectors/PoisonEffectorComponent.java) looks like. (_I've removed javadoc to shrink it down_) [(src)](../tree/master/src/main/java/org/terasology/gooeyDefence/ui/componentParsers/effectors/PoisonParser.java):
+```java
+public class PoisonParser extends DamageParser {
+    @Override
+    public Class<? extends Component> getComponentClass() {
+        return PoisonEffectorComponent.class;
+    }
+    @Override
+    public Map<String, String> getFields() {
+        Map<String, String> result = new HashMap<>();
+        result.put("damage", "Initial Damage");
+        result.put("poisonDamage", "Damage Over Time");
+        result.put("poisonDuration", "Poison Duration");
+        return result;
+    }
+    public String poisonDuration(boolean isUpgrade, int value) {
+        return (isUpgrade ? "+" : "") + convertDuration(value);
+    }
+    public String poisonDamage(boolean isUpgrade, int value) {
+        return (isUpgrade ? "+" : "") + String.valueOf(value);
+    }
+}
+```
 
 This code can be found in the [`upgrading` package](../tree/master/src/main/java/org/terasology/gooeyDefence/upgrading) and the [Tower Screen PR](../pull/16)
 
