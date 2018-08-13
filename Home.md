@@ -11,3 +11,4 @@ and a few [[misc items|Misc]] such as the config details.
 If you are a player, then the readme will have the information you are after. There are also plans to add an in game guide/help system as well.
 
 [[images/SlowZoomout.webm|Slow Zoomout]]
+![test](https://giant.gfycat.com/JubilantInsecureJabiru.webm)
