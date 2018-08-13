@@ -1,5 +1,16 @@
  [[<- back|Home]] | [[home|Home]]  
 [![Header](../wiki/images/Header.png)](../)  
+
+* Project Objectives
+* Project Experience
+* Main Work Areas
+  * Pathfinding
+  * Tower Building
+  * Tower Manager
+  * Upgrading
+  * UI component parsers
+* [Summary of all work links](#Links-to-work)
+
 # Project objectives
 The primary purpose of this project was to add an additional game modes to Terasology. In particular, a [Tower Defence](https://en.wikipedia.org/wiki/Tower_defense) game. However, the project also has a secondary motivation to showcase how the sandbox nature and extensiblity of Terasology. As such it aimed to implement a Tower Defence in a uniquely Terasology method.
 
@@ -28,23 +39,47 @@ Rather than use the inbuilt physics system to move the enemies using either forc
 
 The actual action of moving the enemies is packaged into a separate system and is used by the visual effects system to move the bullets from tower attacks
 
-Code is located in the [movement package](../../tree/master/src/main/java/org/terasology/gooeyDefence/movement) & [EnemyManager class](../../tree/master/src/main/java/org/terasology/gooeyDefence/EnemyManager.java) and partially in [the re-pathing PR](../../pull/4) and (climbing PR](../../pull/5)
+Code is located in the [movement package](../tree/master/src/main/java/org/terasology/gooeyDefence/movement) & [EnemyManager class](../tree/master/src/main/java/org/terasology/gooeyDefence/EnemyManager.java) and partially in [the re-pathing PR](../pull/4) and (climbing PR](../pull/5)
 
 ## Tower Building system
 Terasology uses an Entity Component System (ECS) architecture, which means that each block in the game which has 'complex' properties (anything beyond just existing really) has an associated entity. In order to bind multiple blocks in a tower together I create an new entity which simply contains a two way link between itself and all the block entities.  
 This also raises the problem of needing to be able to add or remove blocks from the tower.  
 To manage this when a block is removed, I destroy the tower entity and re-build the tower block by block. When adding a block I check how many towers it is touching and merge them as needed.
 
-Code is located in the [TowerBuildSystem class](.../../tree/master/src/main/java/org/terasology/gooeyDefence/towers/TowerBuildSystem.java) 
+Code is located in the [TowerBuildSystem class](../tree/master/src/main/java/org/terasology/gooeyDefence/towers/TowerBuildSystem.java) and partically in the [tower manager overhaul PR](../pull/9)
 
 ## Tower Management
+Towers firing is a coordination between three elements. Attack rates are determined by [[Targeters]] so an internal counter is set for each of those that will fire when any given targeter is to fire. On firing, an event is sent against the attacking targeter. As events can be filtered for specific properties, only the system that implements that targeter is called, which handles the process of selecting the enemies to fire.  
+Then, the [[Effectors]] on the tower are sequentially on each enemy, using the same process of sending events. This means that they are automatically called to apply their effect when needed.
+
+As this is one of the main areas that this module can be extended, the code is structured to be as easy to use as possible. New types of either [[Effectors]], [[Targeters]] or [[Cores]] are automatically found and added to various systems using runtime reflection to scan for subclasses of a base abstract class for each type.  
+Additionally The method of implementing logic for the block types is the same as applying logic for any other system in Terasology. 
+
+Code can be found in the [`towers` package](../tree/master/src/main/java/org/terasology/gooeyDefence/towers) and the [Tower Manager Overhaul PR](../pull/9)
 
 ## Upgrading system
+Each block in the tower can be upgraded using a specific UI screen, _(Details of how the upgrades are displayed to the player are in the next sections)_, and upgrades can be specified in a plaintext asset format. This allows for easy use of this system as it is also the main extension point.
 
 ## UI Component Pasers
 
 
 # Links to work
+* Pathfinding & Movement:
+  * [`movement` package](../tree/master/src/main/java/org/terasology/gooeyDefence/movement)
+  * [`EnemyManager` class](../tree/master/src/main/java/org/terasology/gooeyDefence/EnemyManager.java)
+  * [Re-pathing PR](../pull/4)
+  * [Climbing PR](../pull/5)
+* Tower Building
+  * [`TowerBuildSystem` class](../tree/master/src/main/java/org/terasology/gooeyDefence/towers/TowerBuildSystem.java)
+  * [Tower Manager Overhaul PR](../pull/9)
+* Tower Manager
+  * [`towers` package](../tree/master/src/main/java/org/terasology/gooeyDefence/towers)
+  * [Tower Manager Overhaul PR](../pull/9)
+* Upgrading
+  * 
+* UI Component Pasers
+  * 
+
 * [Project proposal](https://docs.google.com/document/d/1DN4LxL8nSd9ZUbqhpXIfasmm8PQykJonOw7nUpKXpoo/edit?usp=sharing)
 * [Periodic progress updates](https://forum.terasology.org/threads/gsoc-2018-tower-defence.2178/)
 * [The code itself](../tree/master/src)
