@@ -2,6 +2,8 @@
 [![Header](../wiki/images/Header.png)](../)  
 
 # Contents
+_(Please note that all links in this document point to the latest version of the files rather than static versions._  
+_However, all work on the project will cease between the end of the final evaluations and the announcement of results)_
 * [Project Objectives](#project-objectives)
 * [Project Experience](#project-experience)
 * [Main Work Areas](#overview-of-work-areas)
