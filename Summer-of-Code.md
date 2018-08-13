@@ -9,7 +9,7 @@ In order to deliver all the features listed in the [project proposal](https://do
 
 As part of this project I also intended to combine the work I have produced with that provided in other modules. For instance the pathfinding implementation used was [Flexible Pathfinding](https://github.com/Terasology/FlexiblePathfinding) and both the Economy and Upgrading code are intended to be extracted and used by other projects. Unfortunately that was not possible during the Summer of Code but was/will be completed shortly after.
 
-# Key areas of work
+# Overview of work areas
 The two main areas of work that will be extracted into their own modules are the [[Shop/Economy system|Shop System]]and the [[Upgrading systems|Upgrading]]. There is intentions to merge them with the code from [Gookeeper](../../Gookeeper), another GSoC project.  
 UI work was also added to allow components to be displayed easily and I intend to port that to the base engine.  
 Systems for the building of towers is also potentially to be placed into a Multiblock modules.
@@ -21,7 +21,30 @@ The implementations of all the [[Targeters]] and [[Effectors]] in the project.
 The world generation system which produces the game field and dome.  
 Numerous other small systems which work together to enhance all the above.  
 
-# Links
+## Movement & Pathfinding
+In order to move the enemies I employed a mixture of custom movement code an existing pathfinding code.  
+Enemies store the next position they are currently trying to move towards. Each frame they have their position directly moved towards this goal. When they reach the goal, the next one in the path is selected. When they reach the end of the path they notify other systems of this.  
+Rather than use the inbuilt physics system to move the enemies using either forces or velocity I chose to directly alter their coordinates. This is because the enemies will _always_ follow the same path and cannot have their movement altered. Thus the more complex options are overkill and introduce bugs in making the movement smooth.
+
+The actual action of moving the enemies is packaged into a separate system and is used by the visual effects system to move the bullets from tower attacks
+
+Code is located in the [movement package](../../tree/master/src/main/java/org/terasology/gooeyDefence/movement) & [EnemyManager class](../../tree/master/src/main/java/org/terasology/gooeyDefence/EnemyManager.java) and partially in [the re-pathing PR](../../pull/4) and (climbing PR](../../pull/5)
+
+## Tower Building system
+Terasology uses an Entity Component System (ECS) architecture, which means that each block in the game which has 'complex' properties (anything beyond just existing really) has an associated entity. In order to bind multiple blocks in a tower together I create an new entity which simply contains a two way link between itself and all the block entities.  
+This also raises the problem of needing to be able to add or remove blocks from the tower.  
+To manage this when a block is removed, I destroy the tower entity and re-build the tower block by block. When adding a block I check how many towers it is touching and merge them as needed.
+
+Code is located in the [TowerBuildSystem class](.../../tree/master/src/main/java/org/terasology/gooeyDefence/towers/TowerBuildSystem.java) 
+
+## Tower Management
+
+## Upgrading system
+
+## UI Component Pasers
+
+
+# Links to work
 * [Project proposal](https://docs.google.com/document/d/1DN4LxL8nSd9ZUbqhpXIfasmm8PQykJonOw7nUpKXpoo/edit?usp=sharing)
 * [Periodic progress updates](https://forum.terasology.org/threads/gsoc-2018-tower-defence.2178/)
-* [The code itself](../)
+* [The code itself](../tree/master/src)
