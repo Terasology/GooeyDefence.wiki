@@ -10,5 +10,6 @@ and a few [[misc items|Misc]] such as the config details.
 
 If you are a player, then the readme will have the information you are after. There are also plans to add an in game guide/help system as well.
 
-[[images/SlowZoomout.webm|Slow Zoomout]]
-![test](https://i.imgur.com/pvmRFWJ.gifv)
+[[images/zoomgifv.gifv|gifv]]  
+[[images/zoommp4.mp4|mp4]]  
+[[images/zoomwebm.webm|webm]]  
